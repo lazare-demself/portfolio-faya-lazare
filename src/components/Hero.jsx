@@ -1,6 +1,4 @@
 import { motion } from "framer-motion";
-import NetworkBackground from "./NetworkBackground";
-import SpiderBackground from "./SpiderBackground";
 
 import {
   FiArrowDown,
@@ -33,9 +31,7 @@ function Hero() {
 
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
 
-        <SpiderBackground />
-
-        <NetworkBackground />
+        <div className="hero-shimmer absolute inset-0" aria-hidden="true" />
 
       </div>
 
@@ -99,10 +95,10 @@ function Hero() {
               duration: 0.8,
               delay: 0.15,
             }}
-            className="text-5xl font-black leading-tight tracking-tight sm:text-6xl md:text-7xl lg:text-8xl"
+            className="text-4xl font-black leading-tight tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
           >
             <span className="text-red-600">
-              FAYA
+              FAYA ESSO-RONG
             </span>{" "}
             <span className="text-purple-700">
               LAZARE
@@ -121,12 +117,10 @@ function Hero() {
           >
 
             <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl md:text-4xl">
-              Ingénieur Réseaux & Systèmes
+              Technicien en informatique et consultant en cybersécurité
             </h2>
 
-            <p className="mt-3 text-xl font-semibold text-purple-700">
-              Développeur Web
-            </p>
+            
 
             <p className="mt-2 max-w-2xl text-lg leading-relaxed text-gray-600">
               Passionné par la cybersécurité, le cloud et les infrastructures

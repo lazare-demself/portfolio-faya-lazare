@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
+import { CONTACT_CONFIG } from "../config/contact";
 import {
   FiArrowUp,
   FiGithub,
   FiLinkedin,
   FiMail,
-  FiHeart,
 } from "react-icons/fi";
 
 const navigation = [
@@ -26,7 +26,6 @@ const expertise = [
 ];
 
 function Footer() {
-  const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -121,9 +120,7 @@ function Footer() {
             </motion.a>
 
             <p className="mt-4 max-w-md text-sm leading-7 text-gray-400">
-              Ingénieur Réseaux & Systèmes et développeur Full Stack,
-              passionné par la cybersécurité, le cloud et les technologies
-              numériques.
+              Technicien en informatique et consultant en cybersécurité.
             </p>
 
             {/* ===================================== */}
@@ -135,7 +132,9 @@ function Footer() {
               {/* LinkedIn */}
 
               <motion.a
-                href="#"
+                href="https://www.linkedin.com/in/lazare-esso-rong-faya-02a25b317"
+                target="_blank"
+                rel="noreferrer"
                 aria-label="LinkedIn"
                 whileHover={{
                   y: -5,
@@ -152,7 +151,9 @@ function Footer() {
               {/* GitHub */}
 
               <motion.a
-                href="#"
+                href="https://github.com/lazare-demself"
+                target="_blank"
+                rel="noreferrer"
                 aria-label="GitHub"
                 whileHover={{
                   y: -5,
@@ -169,7 +170,7 @@ function Footer() {
               {/* Email */}
 
               <motion.a
-                href="mailto:ton-email@example.com"
+                href={`mailto:${CONTACT_CONFIG.email}`}
                 aria-label="Email"
                 whileHover={{
                   y: -5,
@@ -298,33 +299,7 @@ function Footer() {
           {/* Copyright */}
 
           <p className="text-sm text-gray-500">
-            © {currentYear} Faya Lazar. Tous droits réservés.
-          </p>
-
-          {/* Crédit */}
-
-          <p className="flex items-center gap-2 text-sm text-gray-500">
-
-            Conçu avec
-
-            <motion.span
-              animate={{
-                scale: [1, 1.15, 1],
-              }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            >
-              <FiHeart
-                size={14}
-                className="text-red-500"
-              />
-            </motion.span>
-
-            et beaucoup de code.
-
+            © Tous droits réservés à FAYA Esso-Rong Lazare.
           </p>
 
           {/* ===================================== */}

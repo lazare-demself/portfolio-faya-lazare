@@ -13,7 +13,7 @@ export const projects = [
     ],
     icon: "network",
     demo: "#",
-    github: "#",
+    github: "https://github.com/lazare-demself?tab=repositories",
   },
 
   {
@@ -30,7 +30,7 @@ export const projects = [
     ],
     icon: "code",
     demo: "#",
-    github: "#",
+    github: "https://github.com/lazare-demself?tab=repositories",
   },
 
   {
@@ -46,7 +46,7 @@ export const projects = [
     ],
     icon: "database",
     demo: "#",
-    github: "#",
+    github: "https://github.com/lazare-demself?tab=repositories",
   },
 
   {
@@ -62,7 +62,7 @@ export const projects = [
     ],
     icon: "security",
     demo: "#",
-    github: "#",
+    github: "https://github.com/lazare-demself?tab=repositories",
   },
 
   {
@@ -78,7 +78,7 @@ export const projects = [
     ],
     icon: "cloud",
     demo: "#",
-    github: "#",
+    github: "https://github.com/lazare-demself?tab=repositories",
   },
 
   {
@@ -94,6 +94,6 @@ export const projects = [
     ],
     icon: "server",
     demo: "#",
-    github: "#",
+    github: "https://github.com/lazare-demself?tab=repositories",
   },
 ];

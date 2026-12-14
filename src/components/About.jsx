@@ -130,7 +130,7 @@ function About() {
 
                     <img
                       src={profile}
-                      alt="Faya Lazare"
+                      alt="FAYA Esso-Rong Lazare"
                       className="h-[470px] w-full object-cover transition duration-700 hover:scale-105"
                     />
 
@@ -143,11 +143,11 @@ function About() {
                     <div className="absolute bottom-0 left-0 w-full p-8 text-white">
 
                       <h3 className="text-3xl font-black tracking-wide">
-                        FAYA LAZARE
+                        FAYA ESSO-RONG LAZARE
                       </h3>
 
                       <p className="mt-2 text-base text-purple-200">
-                        Ingénieur Réseaux & Systèmes
+                        Technicien en informatique et consultant en cybersécurité
                       </p>
 
                       <div className="mt-5 flex flex-wrap gap-3">
@@ -262,12 +262,10 @@ function About() {
                 Je suis
 
                 <strong className="text-gray-900">
-                  {" "}Faya Lazare
+                  {" "}FAYA Esso-Rong Lazare
                 </strong>
 
-                , étudiant en Licence Professionnelle en Cybersécurité et
-                passionné par les infrastructures informatiques, les réseaux,
-                le cloud et le développement Full Stack.
+                , technicien en informatique et consultant en cybersécurité, passionné par les infrastructures informatiques, les réseaux, le cloud et le développement Full Stack.
 
               </p>
 

@@ -1,4 +1,4 @@
-import CustomCursor from "./components/CustomCursor";
+import Navbar from "./components/Navbar";
 import ScrollProgress from "./components/ScrollProgress";
 
 import Hero from "./components/Hero";
@@ -7,6 +7,7 @@ import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Statistics from "./components/Statistics";
 import Experience from "./components/Experience";
+import Education from "./components/Education";
 
 import Certifications from "./components/Certifications";
 import Badges from "./components/Badges";
@@ -24,7 +25,7 @@ function App() {
       {/* ============================= */}
 
       <ScrollProgress />
-      <CustomCursor />
+      <Navbar />
 
       {/* ============================= */}
       {/* CONTENU */}
@@ -43,6 +44,8 @@ function App() {
         <Statistics />
 
         <Experience />
+
+        <Education />
 
         <Certifications />
 
