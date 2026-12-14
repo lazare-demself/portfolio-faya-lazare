@@ -1,3 +1,4 @@
+import { CV_FILE_PATH } from "../config/cv";
 import { motion } from "framer-motion";
 import { FiDownload, FiFileText } from "react-icons/fi";
 import AnimatedSection from "./AnimatedSection";
@@ -125,7 +126,7 @@ function CV() {
               {/* ===================================== */}
 
               <motion.a
-                href="/cv-faya-lazar.pdf"
+                href={CV_FILE_PATH}
                 download
                 whileHover={{
                   scale: 1.05,

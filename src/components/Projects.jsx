@@ -1,204 +1,59 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FiArrowLeft, FiArrowRight, FiGithub, FiExternalLink } from "react-icons/fi";
 import AnimatedSection from "./AnimatedSection";
-import {
-  staggerContainer,
-  staggerItem,
-} from "../animations/variants";
-
-const projects = [
-  {
-    id: 1,
-    title: "Infrastructure Réseau",
-    category: "Réseaux & Systèmes",
-    description:
-      "Conception et administration d'une infrastructure réseau moderne, sécurisée et évolutive.",
-    technologies: ["Cisco", "Linux", "TCP/IP"],
-  },
-  {
-    id: 2,
-    title: "Application Full Stack",
-    category: "Développement",
-    description:
-      "Développement d'une application web moderne avec une architecture frontend et backend complète.",
-    technologies: ["React", "Node.js", "JavaScript"],
-  },
-  {
-    id: 3,
-    title: "Infrastructure Cloud",
-    category: "Cloud Computing",
-    description:
-      "Mise en place et gestion d'une infrastructure cloud destinée à améliorer la disponibilité des services.",
-    technologies: ["Cloud", "Linux", "Docker"],
-  },
-];
+import { projects } from "../data/projects";
 
 function Projects() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeProject = projects[activeIndex];
+  const go = (direction) => setActiveIndex((index) => (index + direction + projects.length) % projects.length);
+
   return (
-    <section
-      id="projets"
-      className="relative overflow-hidden bg-gray-950 px-6 py-24 text-white"
-    >
-      {/* Lumière violette */}
-      <motion.div
-        animate={{
-          scale: [1, 1.15, 1],
-          opacity: [0.08, 0.15, 0.08],
-        }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute left-[-150px] top-20 h-72 w-72 rounded-full bg-purple-600 blur-[120px]"
-      />
-
-      {/* Lumière rouge */}
-      <motion.div
-        animate={{
-          scale: [1.15, 1, 1.15],
-          opacity: [0.08, 0.15, 0.08],
-        }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="absolute bottom-10 right-[-150px] h-72 w-72 rounded-full bg-red-600 blur-[120px]"
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl">
-
-        {/* ============================= */}
-        {/* TITRE */}
-        {/* ============================= */}
-
+    <section id="projets" className="relative overflow-hidden bg-gray-950 px-6 py-24 text-white">
+      <div className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-red-600/15 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-purple-600/20 blur-[120px]" />
+      <div className="relative z-10 mx-auto max-w-6xl">
         <AnimatedSection>
-          <div className="mx-auto mb-14 max-w-3xl text-center">
-
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-purple-400">
-              Portfolio
-            </p>
-
-            <h2 className="text-4xl font-black tracking-tight md:text-5xl">
-              Mes{" "}
-              <span className="bg-gradient-to-r from-red-500 to-purple-500 bg-clip-text text-transparent">
-                projets
-              </span>
-            </h2>
-
-            <p className="mt-5 text-gray-400">
-              Découvrez quelques projets qui illustrent mes compétences en
-              réseaux, systèmes, développement Full Stack, cybersécurité et
-              cloud.
-            </p>
-
-          </div>
+          <header className="mx-auto mb-12 max-w-3xl text-center">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-purple-400">Portfolio</p>
+            <h2 className="text-4xl font-black md:text-5xl">Mes <span className="bg-gradient-to-r from-red-500 to-purple-500 bg-clip-text text-transparent">projets</span></h2>
+            <p className="mt-5 text-gray-400">Parcourez les projets et domaines d'intervention présentés dans mon portfolio.</p>
+          </header>
         </AnimatedSection>
 
-        {/* ============================= */}
-        {/* CARTES */}
-        {/* ============================= */}
-
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{
-            once: true,
-            amount: 0.15,
-          }}
-          className="grid gap-7 md:grid-cols-2 lg:grid-cols-3"
-        >
-
-          {projects.map((project) => (
-            <motion.article
-              key={project.id}
-              variants={staggerItem}
-              whileHover={{
-                y: -10,
-                scale: 1.015,
-              }}
-              transition={{
-                duration: 0.25,
-                ease: "easeOut",
-              }}
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm transition-colors duration-300 hover:border-purple-500/40 hover:bg-white/[0.07]"
-            >
-
-              {/* ============================= */}
-              {/* BARRE SUPÉRIEURE */}
-              {/* ============================= */}
-
-              <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-red-500 to-purple-600 opacity-60 transition-all duration-300 group-hover:h-1.5 group-hover:opacity-100" />
-
-              {/* ============================= */}
-              {/* EFFET LUMINEUX */}
-              {/* ============================= */}
-
-              <div className="pointer-events-none absolute -right-20 -top-20 h-40 w-40 rounded-full bg-purple-600/10 blur-3xl transition-all duration-500 group-hover:bg-purple-600/20" />
-
-              {/* ============================= */}
-              {/* NUMÉRO + CATÉGORIE */}
-              {/* ============================= */}
-
-              <div className="relative z-10 mb-6 flex items-center justify-between">
-
-                <motion.span
-                  whileHover={{
-                    scale: 1.1,
-                  }}
-                  className="text-4xl font-black text-white/10 transition-colors duration-300 group-hover:text-purple-500/20"
-                >
-                  0{project.id}
-                </motion.span>
-
-                <span className="rounded-full border border-purple-500/20 bg-purple-500/10 px-3 py-1 text-xs font-medium text-purple-300">
-                  {project.category}
-                </span>
-
+        <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.045] p-7 shadow-2xl shadow-purple-950/20 backdrop-blur md:p-12">
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-500 via-purple-500 to-red-500" />
+          <AnimatePresence mode="wait">
+            <motion.article key={activeProject.id} initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -28 }} transition={{ duration: 0.25 }} className="grid gap-8 md:grid-cols-[1fr_1.2fr] md:items-center">
+              <div className="flex min-h-56 items-center justify-center rounded-3xl border border-purple-400/20 bg-gradient-to-br from-red-500/15 via-gray-950 to-purple-600/20">
+                <span className="text-8xl font-black tracking-tighter text-white/10">{String(activeProject.id).padStart(2, "0")}</span>
               </div>
-
-              {/* ============================= */}
-              {/* CONTENU */}
-              {/* ============================= */}
-
-              <div className="relative z-10">
-
-                <h3 className="text-xl font-bold transition-colors duration-300 group-hover:text-purple-400">
-                  {project.title}
-                </h3>
-
-                <p className="mt-4 text-sm leading-7 text-gray-400">
-                  {project.description}
-                </p>
-
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.25em] text-red-400">{activeProject.category}</p>
+                <h3 className="mt-3 text-3xl font-black md:text-4xl">{activeProject.title}</h3>
+                <p className="mt-5 leading-8 text-gray-300">{activeProject.description}</p>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {activeProject.technologies.map((technology) => <span key={technology} className="rounded-full border border-purple-400/20 bg-purple-500/10 px-3 py-1.5 text-xs text-purple-200">{technology}</span>)}
+                </div>
+                <a href={activeProject.github || "https://github.com/lazare-demself?tab=repositories"} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-600 to-purple-700 px-5 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-purple-900/30">
+                  <FiGithub /> Explorer mes dépôts GitHub <FiExternalLink />
+                </a>
               </div>
-
-              {/* ============================= */}
-              {/* TECHNOLOGIES */}
-              {/* ============================= */}
-
-              <div className="relative z-10 mt-6 flex flex-wrap gap-2">
-
-                {project.technologies.map((technology) => (
-                  <motion.span
-                    key={technology}
-                    whileHover={{
-                      y: -2,
-                    }}
-                    className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-gray-300 transition-all duration-300 hover:border-red-500/30 hover:bg-red-500/10 hover:text-white"
-                  >
-                    {technology}
-                  </motion.span>
-                ))}
-
-              </div>
-
             </motion.article>
-          ))}
-
-        </motion.div>
-
+          </AnimatePresence>
+          <div className="mt-9 flex items-center justify-between border-t border-white/10 pt-6">
+            <span className="text-sm tabular-nums text-gray-400">{String(activeIndex + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
+            <div className="flex items-center gap-3">
+              <button type="button" onClick={() => go(-1)} aria-label="Projet précédent" className="rounded-full border border-white/15 p-3 text-white transition hover:border-red-400 hover:bg-red-500/10"><FiArrowLeft /></button>
+              <button type="button" onClick={() => go(1)} aria-label="Projet suivant" className="rounded-full border border-white/15 p-3 text-white transition hover:border-purple-400 hover:bg-purple-500/10"><FiArrowRight /></button>
+            </div>
+          </div>
+          <div className="mt-4 flex justify-center gap-2">
+            {projects.map((project, index) => <button key={project.id} type="button" aria-label={`Afficher ${project.title}`} onClick={() => setActiveIndex(index)} className={`h-1.5 rounded-full transition-all ${index === activeIndex ? "w-8 bg-gradient-to-r from-red-500 to-purple-500" : "w-2 bg-white/25 hover:bg-white/50"}`} />)}
+          </div>
+        </div>
+        <p className="mt-5 text-center text-xs text-gray-500">Les liens ouvrent la liste publique de mes dépôts GitHub. Les URL précises de chaque dépôt pourront être associées à chaque projet.</p>
       </div>
     </section>
   );

@@ -12,3 +12,45 @@ body {
   font-family: Inter, sans-serif;
   overflow-x: hidden;
 }
+:root {
+  color-scheme: dark;
+  --portfolio-red: #ff1744;
+  --portfolio-violet: #9b4dff;
+}
+
+html { scroll-padding-top: 6rem; }
+body { background: #090711; color: #f8fafc; }
+#root { width: 100%; max-width: none; margin: 0; text-align: left; }
+
+/* Alternance diagonale écarlate / violet électrique.
+   Chaque section inverse la position des deux couleurs.
+   Un voile sombre préserve le contraste du texte. */
+main > section {
+  isolation: isolate;
+  background-color: #090711 !important;
+  background-image:
+    linear-gradient(rgba(9, 7, 17, .58), rgba(9, 7, 17, .58)),
+    linear-gradient(135deg, #ff1744 0%, #ff1744 49.8%, #8a2be2 50.2%, #8a2be2 100%) !important;
+  background-size: cover;
+  background-position: center;
+}
+main > section:nth-of-type(even) {
+  background-image:
+    linear-gradient(rgba(9, 7, 17, .58), rgba(9, 7, 17, .58)),
+    linear-gradient(135deg, #8a2be2 0%, #8a2be2 49.8%, #ff1744 50.2%, #ff1744 100%) !important;
+}
+
+::selection { color: #fff; background: rgba(155, 77, 255, .65); }
+:focus-visible { outline: 2px solid #c084fc; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+.hero-shimmer {
+  background-image: radial-gradient(circle at 18% 25%, rgba(255, 23, 68, .12), transparent 28%), radial-gradient(circle at 82% 72%, rgba(155, 77, 255, .15), transparent 30%);
+  animation: soft-shimmer 12s ease-in-out infinite alternate;
+}
+@keyframes soft-shimmer {
+  from { opacity: .55; transform: translate3d(-.5%, 0, 0); }
+  to { opacity: 1; transform: translate3d(.5%, 0, 0); }
+}
